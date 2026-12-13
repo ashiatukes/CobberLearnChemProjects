@@ -187,5 +187,215 @@ By recreating the Weasel program in Python, I demonstrated how repeated selectio
 
 I also gained more experience using Python functions, loops, lists, and Matplotlib to analyze and visualize results.
 
+## Artificial Neural Networks: Boiling Point Prediction
+
+### Objective
+The objective of this activity was to explore artificial neural networks (ANNs) and compare their ability to predict molecular boiling points with traditional linear regression.
+
+### Dataset
+The dataset consisted of 11 chemical compounds with their corresponding molecular weights (g/mol) and boiling points (°C). Molecular weight was used as the input feature, while boiling point was used as the target variable.
+
+### Methods
+The activity was recreated in Python using PyCharm and the following libraries:
+
+- NumPy
+- Pandas
+- Matplotlib
+- Scikit-learn
+
+A linear regression model was developed as a baseline for comparison with an artificial neural network using the MLPRegressor. The neural networks utilized the ReLU activation function and were trained for 5,000 iterations.
+
+Four hidden layer architectures were evaluated:
+
+- (5,) — One hidden layer with 5 neurons
+- (10,) — One hidden layer with 10 neurons
+- (10, 10) — Two hidden layers with 10 neurons each
+- (20, 20) — Two hidden layers with 20 neurons each
+
+Model performance was evaluated using mean absolute error (MAE), mean squared error (MSE), and the coefficient of determination (R²).
+
+### Results
+
+| Model | MAE | MSE | R² |
+|---|---:|---:|---:|
+| Linear Regression | 53.6712 | 4787.6376 | 0.3103 |
+| ANN (5,) | 53.6712 | 4787.6376 | 0.3103 |
+| ANN (10,) | 51.5515 | 5024.3135 | 0.2762 |
+| ANN (10, 10) | 52.6500 | 4645.8563 | 0.3307 |
+| ANN (20, 20) | 48.1549 | 3883.3368 | 0.4406 |
+
+The ANN with two hidden layers containing 20 neurons each produced the lowest MAE and MSE and the highest R². This represented an approximately 10.3% reduction in MAE compared to linear regression.
+
+### Butane Boiling Point Prediction
+
+| Measurement | Boiling Point (°C) | Absolute Error (°C) |
+|---|---:|---:|
+| Actual | -1.00 | — |
+| Linear Regression | 57.94 | 58.94 |
+| ANN (10, 10) | 70.81 | 71.81 |
+
+Although the neural network performed slightly better overall, linear regression produced a more accurate prediction for butane than the ANN (10, 10). This demonstrates that increasing model complexity does not necessarily improve every individual prediction.
+
+### Graphs
+These figures were generated and saved in the ArtificialNeuralNetwork folder:
+
+### Visualizations
+
+#### Linear Regression Fit
+![Linear Regression Fit](ArtificialNeuralNetwork/Linear_Regression_Fit.png)
+
+#### Linear Regression Residuals
+![Linear Regression Residuals](ArtificialNeuralNetwork/Linear_Regression_Residuals.png)
+
+#### Neural Network Training Progress
+![Neural Network Training Progress](ArtificialNeuralNetwork/Neural_Network_Training_Loss.png)
+
+#### Butane Boiling Point Prediction
+![Butane Prediction](ArtificialNeuralNetwork/Butane_Prediction_Comparison.png)
+
+#### Linear Regression vs. Neural Network
+![Model Comparison](ArtificialNeuralNetwork/Model_Comparison.png)
+
+#### ReLU Activation Function
+![ReLU Activation](ArtificialNeuralNetwork/ReLU_Activation.png)
+
+#### Neural Network Architecture Comparison
+![Architecture Comparison](ArtificialNeuralNetwork/Architecture_Comparison.png)
+
+#### Final Model Performance Comparison
+![Final Model Comparison](ArtificialNeuralNetwork/Final_Model_Comparison.png)
+   Compound   MW  BoilingPoint
+0       Methane   16          -161
+1         Water   18           100
+2       Propane   44           -42
+3       Ethanol   46            78
+4   Formic Acid   46           101
+5   Acetic Acid   60           118
+6        Butane   58            -1
+7       Acetone   58            56
+8       Benzene   78            80
+9       Toluene   92           111
+10       Octane  114           125
+
+Linear Regression Results
+MAE: 53.671209540034084
+MSE: 4787.6376180888965
+R²: 0.31028815558021283
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+
+Neural Network Results
+MAE: 52.65000980643949
+MSE: 4645.856301935456
+R²: 0.3307133132193344
+Training epochs: 5000
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+
+Butane Prediction Results
+Actual boiling point: -1
+Linear regression prediction: 57.93665667166416
+Neural network prediction: 70.81291128112265
+Linear regression absolute error: 58.93665667166416
+Neural network absolute error: 71.81291128112265
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+
+Neural Network Architecture Comparison
+Architecture       MAE         MSE       R2
+        (5,) 53.671172 4787.637618 0.310288
+       (10,) 51.551476 5024.313462 0.276192
+    (10, 10) 52.650010 4645.856302 0.330713
+    (20, 20) 48.154908 3883.336827 0.440563
+
+Final Model Comparison
+            Model       MAE         MSE       R2
+Linear Regression 53.671210 4787.637618 0.310288
+     ANN (10, 10) 52.650010 4645.856302 0.330713
+     ANN (20, 20) 48.154908 3883.336827 0.440563
+
+Process finished with exit code 0
+   Compound   MW  BoilingPoint
+0       Methane   16          -161
+1         Water   18           100
+2       Propane   44           -42
+3       Ethanol   46            78
+4   Formic Acid   46           101
+5   Acetic Acid   60           118
+6        Butane   58            -1
+7       Acetone   58            56
+8       Benzene   78            80
+9       Toluene   92           111
+10       Octane  114           125
+
+Linear Regression Results
+MAE: 53.671209540034084
+MSE: 4787.6376180888965
+R²: 0.31028815558021283
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+
+Neural Network Results
+MAE: 52.65000980643949
+MSE: 4645.856301935456
+R²: 0.3307133132193344
+Training epochs: 5000
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+
+Butane Prediction Results
+Actual boiling point: -1
+Linear regression prediction: 57.93665667166416
+Neural network prediction: 70.81291128112265
+Linear regression absolute error: 58.93665667166416
+Neural network absolute error: 71.81291128112265
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+/Users/kiaramoore/PycharmProjects/CobberLearnChemProjects/.venv/lib/python3.14/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5000) reached and the optimization hasn't converged yet.
+  warnings.warn(
+
+Neural Network Architecture Comparison
+Architecture       MAE         MSE       R2
+        (5,) 53.671172 4787.637618 0.310288
+       (10,) 51.551476 5024.313462 0.276192
+    (10, 10) 52.650010 4645.856302 0.330713
+    (20, 20) 48.154908 3883.336827 0.440563
+
+Final Model Comparison
+            Model       MAE         MSE       R2
+Linear Regression 53.671210 4787.637618 0.310288
+     ANN (10, 10) 52.650010 4645.856302 0.330713
+     ANN (20, 20) 48.154908 3883.336827 0.440563
+
+Process finished with exit code 0
+
+The final numerical results are available in the following CSV file:
+
+[Final Model Results](ArtificialNeuralNetwork/Final_Model_Results.csv)
+
+### Limitations
+
+Molecular weight alone was insufficient to accurately predict boiling points across compounds with different chemical properties. Additional molecular descriptors, such as polarity, hydrogen bonding, and molecular structure, could potentially improve model performance.
+
+The neural networks also reached the maximum number of training iterations without satisfying the convergence criterion. The small dataset and lack of demonstrated independent testing limit conclusions regarding performance on unseen compounds.
+
+### Conclusion
+
+This activity demonstrated how artificial neural networks can be applied to chemical property prediction and how changes in neural network architecture can influence model performance. Although the ANN (20, 20) performed best on the evaluated dataset, the results emphasized the importance of selecting chemically relevant molecular descriptors rather than relying solely on increasing model complexity.
+
 
 
