@@ -397,5 +397,52 @@ The neural networks also reached the maximum number of training iterations witho
 
 This activity demonstrated how artificial neural networks can be applied to chemical property prediction and how changes in neural network architecture can influence model performance. Although the ANN (20, 20) performed best on the evaluated dataset, the results emphasized the importance of selecting chemically relevant molecular descriptors rather than relying solely on increasing model complexity.
 
+## Chapter 14: From Numbers to Neighborhoods — How Convolutional Neural Networks See
+
+### Objective
+The purpose of this chapter was to demonstrate how convolutional neural networks (CNNs) use filters to find patterns and structural features within images.
+
+### Methods
+Python, NumPy, SciPy, and Matplotlib were used to recreate the convolution activities. Propane, isobutane, and neopentane were represented as pixel matrices. Horizontal, vertical, diagonal, and junction filters were applied to identify differences in their structural features.
+
+### Results and Analysis
+
+#### Propane
+Propane produced a strong horizontal response due to its linear representation. Fewer branching features were observed compared to isobutane and neopentane.
+
+![Propane](Convolution/Propane_All_Filters.png)
+
+#### Isobutane
+Isobutane produced both horizontal and vertical responses due to its branched structure. The junction filter produced a T-shaped pattern.
+
+![Isobutane](Convolution/Isobutane_All_Filters.png)
+
+#### Neopentane
+Neopentane produced a more complex feature map due to its highly branched structure. The junction filter produced a cross-shaped pattern.
+
+![Neopentane](Convolution/Neopentane_All_Filters.png)
+
+### Corner Detection
+Horizontal and vertical filters were applied in different orders. The resulting feature maps were not identical, demonstrating that the order of operations in this activity influenced the detected features.
+
+![Corner Detection](Convolution/Corner_Detection.png)
+
+### Smarter Feature Finder and ReLU
+A 5 x 5 pixel matrix was used to demonstrate horizontal, vertical, and diagonal feature detection. ReLU was applied to the horizontal feature map, converting negative values to zero while retaining positive values.
+
+![Smarter Feature Finder](Convolution/Smarter_Feature_Finder.png)
+
+### Self-Study Quiz
+
+1. ReLU sets negative values in a feature map to zero while retaining positive values.
+
+2. A CNN uses filters to recognize spatial patterns between neighboring pixels, whereas a standard ANN typically processes flattened input values.
+
+3. Stacking filters allows a CNN to combine simpler features, such as horizontal and vertical edges, to identify more complex features, such as corners and shapes.
+
+4. A high number such as 4 in a feature map represents a strong response to a specific filter rather than the original color of a pixel.
+
+### Conclusion
+This activity demonstrated how convolution filters can distinguish structural differences between molecules. Applying multiple filters and activation functions allows CNNs to identify increasingly complex features within images.
 
 
