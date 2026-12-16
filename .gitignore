@@ -1,0 +1,6 @@
+Datasets/
+
+.idea/
+.venv/
+__pycache__/
+CaliforniaHousing/best_housing_model.pkl
